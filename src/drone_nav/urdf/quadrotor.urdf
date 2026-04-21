@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<robot name="quadrotor">
+
+  <!-- ===== BASE LINK ===== -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.35 0.35 0.08"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.3 0.3 0.3 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- ===== FRONT LEFT ARM + ROTOR ===== -->
+  <link name="arm_fl">
+    <visual>
+      <origin xyz="0.1 0.1 0.0"/>
+      <geometry><box size="0.22 0.03 0.02"/></geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="arm_fl_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_fl"/>
+  </joint>
+
+  <link name="rotor_fl">
+    <visual>
+      <geometry><cylinder radius="0.1" length="0.01"/></geometry>
+      <material name="red"><color rgba="0.8 0.1 0.1 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotor_fl_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rotor_fl"/>
+    <origin xyz="0.2 0.2 0.05"/>
+  </joint>
+
+  <!-- ===== FRONT RIGHT ARM + ROTOR ===== -->
+  <link name="arm_fr">
+    <visual>
+      <origin xyz="0.1 -0.1 0.0"/>
+      <geometry><box size="0.22 0.03 0.02"/></geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="arm_fr_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_fr"/>
+  </joint>
+
+  <link name="rotor_fr">
+    <visual>
+      <geometry><cylinder radius="0.1" length="0.01"/></geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+  <joint name="rotor_fr_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rotor_fr"/>
+    <origin xyz="0.2 -0.2 0.05"/>
+  </joint>
+
+  <!-- ===== BACK LEFT ARM + ROTOR ===== -->
+  <link name="arm_bl">
+    <visual>
+      <origin xyz="-0.1 0.1 0.0"/>
+      <geometry><box size="0.22 0.03 0.02"/></geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="arm_bl_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_bl"/>
+  </joint>
+
+  <link name="rotor_bl">
+    <visual>
+      <geometry><cylinder radius="0.1" length="0.01"/></geometry>
+      <material name="blue"><color rgba="0.1 0.1 0.8 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotor_bl_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rotor_bl"/>
+    <origin xyz="-0.2 0.2 0.05"/>
+  </joint>
+
+  <!-- ===== BACK RIGHT ARM + ROTOR ===== -->
+  <link name="arm_br">
+    <visual>
+      <origin xyz="-0.1 -0.1 0.0"/>
+      <geometry><box size="0.22 0.03 0.02"/></geometry>
+      <material name="dark_gray"/>
+    </visual>
+  </link>
+  <joint name="arm_br_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_br"/>
+  </joint>
+
+  <link name="rotor_br">
+    <visual>
+      <geometry><cylinder radius="0.1" length="0.01"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+  <joint name="rotor_br_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rotor_br"/>
+    <origin xyz="-0.2 -0.2 0.05"/>
+  </joint>
+
+  <!-- ===== LIDAR ===== -->
+  <link name="lidar_link">
+    <visual>
+      <geometry><cylinder radius="0.03" length="0.04"/></geometry>
+      <material name="black"><color rgba="0.05 0.05 0.05 1"/></material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 -0.05"/>
+  </joint>
+
+  <!-- ===== CAMERA (front) ===== -->
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.02 0.04 0.02"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.18 0 -0.02"/>
+  </joint>
+
+</robot>
